@@ -113,6 +113,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.04)}}
 .cd-band{position:relative;padding:58px 22px 48px;text-align:center;background:linear-gradient(180deg,#5e1428,#7a2440 60%,#6a1a31);color:#fbeee8;overflow:hidden}
 .cd-band .title{color:#f6dfd6}
+.cd-band .title.cd-ar{font:700 clamp(36px,10vw,48px)/1.5 "Aref Ruqaa","Amiri",serif}
 .plaque{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;margin:22px auto 0;padding:14px 10px 12px;background:linear-gradient(180deg,#fbf2ea,#f1e0d3);color:var(--wine);border-radius:6px;box-shadow:0 10px 30px rgba(30,0,10,.35),inset 0 0 0 5px #fbf2ea,inset 0 0 0 6.5px var(--rose)}
 .plaque div{border-inline-start:1px solid rgba(212,154,163,.6);overflow:hidden}.plaque div:first-child{border:0}
 .plaque b{display:block;font:500 clamp(30px,8.5vw,40px)/1.1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums}
@@ -150,7 +151,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
 .day .when b{display:block;font-size:clamp(40px,11vw,54px);line-height:1.2;font-weight:400;color:var(--wine)}
 .day .rule{width:70px;height:1px;margin:22px auto;background:var(--rose)}
 .day p.txt{font:italic 500 19px/1.6 "Cormorant Garamond",serif}
-.day p.dua{text-wrap:balance;font:400 clamp(19px,5.2vw,22px)/1.95 "Amiri",serif;color:var(--ink)}
+.day p.dua{text-wrap:balance;font:400 clamp(22px,6.2vw,27px)/2 "Amiri",serif;color:var(--wine)}
 .dress{padding:40px 18px 84px;background:linear-gradient(180deg,#f2d9d4,var(--paper))}
 .frame{position:relative;max-width:440px;margin:0 auto;padding:46px 22px 70px;text-align:center;background:#fbf4ee;border-radius:180px 180px 14px 14px;box-shadow:0 20px 40px -22px rgba(94,20,40,.5),inset 0 0 0 8px #fbf4ee,inset 0 0 0 9.5px var(--rose),inset 0 0 0 13px #fbf4ee,inset 0 0 0 14px rgba(94,20,40,.35)}
 .frame .pic{width:78%;margin:12px auto 0;-webkit-mask:radial-gradient(ellipse 62% 62% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 62% at 50% 50%,#000 62%,transparent 100%)}
@@ -179,6 +180,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
 .end h2{font-size:clamp(44px,12vw,60px);line-height:1.2}
 .end p{font:italic 500 20px/1.6 "Cormorant Garamond",serif;color:var(--soft);margin-top:10px}
 .end .sig{margin-top:18px;font:400 clamp(40px,11vw,52px)/1.25 "Pinyon Script",cursive;color:var(--wine)}
+.end .poem{font:400 clamp(21px,5.8vw,25px)/2.05 "Amiri",serif;color:var(--wine);margin-top:0}
 .end .sig.ruq{font:700 clamp(44px,12vw,56px)/1.5 "Aref Ruqaa","Amiri",serif}
 .end .sig em{font:italic 400 .7em "Cormorant Garamond",serif;color:#a85a6c}
 #copyMsg{display:block;min-height:22px;margin-top:10px;font:italic 500 16px "Cormorant Garamond",serif;color:var(--wine)}
@@ -222,11 +224,11 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
       <video id="vCard" muted playsinline loop preload="auto"></video>
       <div id="cardtext" class="press" dir="rtl" lang="ar">
         <p class="bism">بسم الله الذي خَلقَ المحبة<br>وغرسَ بين القلوب مودة<br>ليجتمعا على سُنة الله ورسوله</p>
-        <p class="inv">بكل مشاعر المحبة والسرور، تتشرّف <b class="hn">عائلة الدكتور أحمد الهادي</b> بدعوتكم لحضور عقد قرآن نجلهم</p>
+        <p class="inv">بكل مشاعر المحبة والسرور، تتشرّف <b class="hn">عائلة الدكتور أحمد عبد الهادي</b> بدعوتكم لحضور عقد قرآن نجلهم</p>
         <span class="nm n2 ruq">عبدالرحمـٰن</span>
         <p class="dt">الجمعة<b class="en" dir="ltr">1st of January 2027</b></p>
         <p class="tm">التجمع الساعة 2:00 ظهراً والانطلاق 2:30</p>
-        <p class="pl">من بيت <b>الدكتور أحمد عبدالهادي</b><br>الأعظمية – شارع الضباط</p>
+        <p class="pl">من بيت <b>الدكتور أحمد عبد الهادي</b><br>الأعظمية – شارع الضباط</p>
       </div>
     </div>
   </div>
@@ -235,7 +237,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
 </section>
 
 <section class="cd-band">
-  <h2 class="title rv">Countdown</h2>
+  <h2 class="title cd-ar ruq rv" lang="ar" dir="rtl">لم يتبقَّ إلا القليل</h2>
   <div class="plaque rv" role="timer"><div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div><div><b id="m">0</b><span>Minutes</span></div><div><b id="s">0</b><span>Seconds</span></div></div>
   <p class="soon script rv">See you soon</p>
 </section>
@@ -250,7 +252,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
   <div class="frame rv" dir="rtl" lang="ar">
     <h2 class="go-t ruq press">الانطلاق</h2>
     <div class="pic"><img src="house.jpg" alt="بيت بغدادي تراثي بشناشيل وزهور من الورق المنحوت" loading="lazy"></div>
-    <p class="host">من بيت الدكتور أحمد عبدالهادي</p>
+    <p class="host">من بيت الدكتور أحمد عبد الهادي</p>
     <p class="addr">بغداد · الأعظمية · شارع الضباط</p>
     <div class="times"><div><span>التجمع</span><b>2:00</b><i>ظهراً</i></div><div><span>الانطلاق</span><b>2:30</b><i>ظهراً</i></div></div>
     <div class="btns"><a class="btn f ar" id="mapBtn" target="_blank" rel="noopener">الموقع على الخريطة</a><a class="btn ar" id="calBtn" target="_blank" rel="noopener">أضف إلى التقويم</a></div>
@@ -261,18 +263,16 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
 <section class="day" id="day">
   <div class="bg"></div>
   <div class="inner">
-    <h2 class="stitle script press rv">The Celebration</h2>
-    <p class="when press rv">Friday<b class="script">the first of January</b>in the year two thousand<br>and twenty-seven</p>
     <div class="rule rv"></div>
-    <p class="txt dua rv" dir="rtl" lang="ar">سائلين الله أن يبارك هذا الارتباط وأن يجعل بينهما مودةً ورحمةً وأن يكتب لهما حياةً ملؤها السكينة والهناء.</p>
+    <p class="txt dua press rv" dir="rtl" lang="ar">سائلين الله أن يبارك هذا الارتباط وأن يجعل بينهما مودةً ورحمةً وأن يكتب لهما حياةً ملؤها السكينة والهناء.</p>
+    <div class="rule rv"></div>
   </div>
 </section>
 
 
 <section class="end">
   <img class="seal rv" src="seal.png" alt="" loading="lazy">
-  <h2 class="script press rv">With love</h2>
-  <p class="rv">Your presence will make our joy complete.<br>We can’t wait to celebrate with you.</p>
+  <p class="poem press rv" lang="ar" dir="rtl">مَا النَّاسُ إِلَّا العَاشِقُونَ ذَوُو الهَوَى<br>وَلَا خَيْرَ فِيمَنْ لَا يُحِبُّ وَيَعْشَق</p>
   <p class="sig ruq press rv" lang="ar">عبدالرحمـٰن</p>
   <div class="btns rv"><button class="btn" id="copyBtn">Share invitation</button></div>
   <span id="copyMsg" aria-live="polite"></span>
@@ -285,7 +285,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EVENT={date:'2027-01-01T14:00:00+03:00',title:'عقد قران عبدالرحمن',place:'بيت الدكتور أحمد عبدالهادي، الأعظمية – شارع الضباط، بغداد'};
+const EVENT={date:'2027-01-01T14:00:00+03:00',title:'عقد قران عبدالرحمن',place:'بيت الدكتور أحمد عبد الهادي، الأعظمية – شارع الضباط، بغداد'};
 const on=el=>el.classList.add('on'), off=el=>el.classList.remove('on');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const stage=$('stage'), cv=$('scrub'), cx=cv.getContext('2d'), vEnv=$('vEnv'), vSat=$('vSat'), vCard=$('vCard'), imCard=$('imgCard');
@@ -429,7 +429,7 @@ function tick(){ let ms=Math.max(0,tgt-Date.now()); const d=Math.floor(ms/864e5)
   setNum('d',d); setNum('h',h); setNum('m',m); setNum('s',s); }
 tick(); setInterval(tick,1000);
 $('mapBtn').href='https://maps.app.goo.gl/d2MZQRJ6NnsLmFRM6';
-$('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EVENT.title)+'&dates=20270101T110000Z/20270101T150000Z&location='+encodeURIComponent(EVENT.place)+'&details='+encodeURIComponent('التجمع 2:00 ظهراً والانطلاق 2:30 من بيت الدكتور أحمد عبدالهادي – الأعظمية، شارع الضباط\nhttps://maps.app.goo.gl/d2MZQRJ6NnsLmFRM6');
+$('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EVENT.title)+'&dates=20270101T110000Z/20270101T150000Z&location='+encodeURIComponent(EVENT.place)+'&details='+encodeURIComponent('التجمع 2:00 ظهراً والانطلاق 2:30 من بيت الدكتور أحمد عبد الهادي – الأعظمية، شارع الضباط\nhttps://maps.app.goo.gl/d2MZQRJ6NnsLmFRM6');
 $('copyBtn').addEventListener('click',()=>{ const u=location.href.split('#')[0];
   if(navigator.share){ navigator.share({title:'دعوة عقد قران عبدالرحمن',url:u}).catch(()=>{}); return; }
   navigator.clipboard.writeText(u).then(()=>{$('copyMsg').textContent='Link copied ✓';},()=>{$('copyMsg').textContent=u;}); });
