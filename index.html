@@ -9,9 +9,9 @@
 <meta property="og:description" content="You are cordially invited · Friday, 1st of January 2027 · Al-Yarmouk, Baghdad">
 <meta property="og:image" content="https://d8j0ntlcm91z4.cloudfront.net/user_3Bfu56ukVj4P7Gi58g7IZq4Yp13/hf_20261211_101345_95c35b84-c29d-4590-9982-48ca5ca1343b.png">
 <meta name="theme-color" content="#efd0cb">
-<link rel="icon" href="seal.png">
+<link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--paper:#f7ede4;--rose:#d49aa3;--wine:#5e1428;--wine2:#7a2440;--ink:#4a1221;--soft:#86565f}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -26,7 +26,8 @@ body.locked{overflow:hidden;height:100svh;overscroll-behavior:none}
 #loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 60% at 50% 44%,#fdf5f2 0%,#f5dfda 45%,#e9c6c1 100%);transition:opacity 1s ease,visibility 1s}
 #loader::before{content:"";position:absolute;width:520px;height:520px;left:50%;top:44%;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,246,.9),rgba(255,250,246,0) 65%);animation:bloom 5s ease-in-out infinite}
 @keyframes bloom{50%{transform:scale(1.12);opacity:.75}}
-#loader.done{opacity:0;visibility:hidden}
+body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:none}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
 .ld{position:relative;display:grid;justify-items:center;gap:26px}
 .stagebox{position:relative;width:150px;height:150px;display:grid;place-items:center;perspective:900px}
 .env{position:relative;width:140px;height:96px;transform-style:preserve-3d;animation:sway 6s ease-in-out infinite}
@@ -218,7 +219,7 @@ body.locked{overflow:hidden;height:100svh;overscroll-behavior:none}
 </section>
 
 <section class="pearl">
-  <div class="oval rv"><img src="oval.jpg" alt="" loading="lazy"><div class="halo"></div>
+  <div class="oval rv"><img data-src="oval.jpg" alt=""><div class="halo"></div>
     <div class="in press"><div class="mono script">D<em>&amp;</em>A</div><p class="verse">“…and He placed between you affection and mercy”</p><p class="ref">Qur’an 30:21</p></div>
   </div>
 </section>
@@ -275,24 +276,28 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const stage=$('stage'), cv=$('scrub'), cx=cv.getContext('2d'), vEnv=$('vEnv'), vSat=$('vSat'), vCard=$('vCard'), imCard=$('imgCard');
 const wrap=$('cardWrap'), box=$('cardBox'), hint=$('hint'), hintTxt=$('hintTxt'), song=$('song'), mus=$('mus');
 
-/* ---------- assets ---------- */
+/* ---------- assets: load only what the first moment needs, the rest streams in behind ---------- */
 const N=64, pad=i=>String(i).padStart(2,'0');
 const A=[...Array(N)].map((_,i)=>'f/a'+pad(i+1)+'.webp'), B=[...Array(N)].map((_,i)=>'f/b'+pad(i+1)+'.webp');
-const OTHER=['card.jpg','card_blur.jpg','envloop.mp4','satloop.mp4','cardloop.mp4','music.mp3'];
-const TOTAL=13397450;
-const url={}, imgA=[], imgB=[]; let got=0;
+const KEY=[...Array(12)].map((_,k)=>Math.round(k*(N-1)/11));
+const TOTAL=915772;
+const imgA=new Array(N), imgB=new Array(N); let got=0;
 const lfill=$('lfill'), pct=$('pct'), enter=$('enter');
 function progress(){ const p=clamp(got/TOTAL); lfill.style.transform=`scaleX(${p.toFixed(3)})`; pct.textContent=Math.round(p*100)+'%'; }
 async function grab(name){
   try{ const r=await fetch(name); if(!r.ok||!r.body) throw 0;
     const rd=r.body.getReader(), parts=[];
     for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; progress(); }
-    url[name]=URL.createObjectURL(new Blob(parts,{type:r.headers.get('content-type')||''}));
-  }catch(e){ url[name]=name; }
+    return URL.createObjectURL(new Blob(parts,{type:r.headers.get('content-type')||'image/webp'}));
+  }catch(e){ return name; }
 }
-async function pool(list,k){ const q=list.slice(); await Promise.all(Array.from({length:k},async()=>{ while(q.length) await grab(q.shift()); })); }
-function mkImg(src){ const im=new Image(); im.decoding='async'; im.src=src; return im; }
-async function decodeAll(arr){ for(const im of arr){ try{ await im.decode(); }catch(e){} } }
+function loadImg(src){ return new Promise(res=>{ const im=new Image(); im.decoding='async';
+  im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>res(im)); }; im.onerror=()=>res(null); im.src=src; }); }
+async function run(tasks,k){ let i=0; await Promise.all(Array.from({length:k},async()=>{ while(i<tasks.length){ const t=tasks[i++]; try{ await t(); }catch(e){} } })); }
+function go(){ const bd=document.body; if(bd.classList.contains('go')) return; bd.classList.add('go'); document.querySelectorAll('img[data-src]').forEach(i=>{ i.src=i.dataset.src; i.removeAttribute('data-src'); }); }
+function put(arr,i,im){ if(!im) return; arr[i]=im; if(arr===set()){ lastKey=''; paint(); } }
+const frames=(arr,list,idx)=>idx.map(i=>()=>loadImg(list[i]).then(im=>put(arr,i,im)));
+const others=n=>[...Array(N).keys()].filter(i=>!KEY.includes(i));
 
 /* ---------- canvas drawing (cover fit, sharp on retina) ---------- */
 let W=0,H=0,DPR=1;
@@ -318,7 +323,8 @@ function tweenTo(to,cb){ const dist=Math.abs(to-target); tween={from:target,to,t
 function liveLoop(){ return mode==='env'?vEnv:vSat; }
 function leaveIdle(){ const v=liveLoop(); if(v.classList.contains('on')){ off(v); setTimeout(()=>v.pause(),230); } }
 let idleT=0;
-function backToIdle(){ clearTimeout(idleT); idleT=setTimeout(()=>{ if(drag||tween||target>0.001||mode==='done'||reduce) return; const v=liveLoop(); try{ v.currentTime=0; }catch(e){} v.play().then(()=>on(v)).catch(()=>{}); },500); }
+function idle(){ if(drag||tween||target>0.001||mode==='done'||reduce||!started) return; const v=liveLoop(); if(!v.getAttribute('src')) return; try{ v.currentTime=0; }catch(e){} v.play().then(()=>{ if(!drag&&!tween&&target<=0.001&&liveLoop()===v&&mode!=='done') on(v); else v.pause(); }).catch(()=>{}); }
+function backToIdle(){ clearTimeout(idleT); idleT=setTimeout(idle,500); }
 function showHint(b){ hint.classList.toggle('hide',!b); }
 const span=()=>Math.min(W,H)*0.75;
 
@@ -351,9 +357,11 @@ function advance(){
   if(mode==='env'){
     mode='rib'; target=shown=0; lastKey=''; paint();
     hint.classList.add('rib'); hintTxt.textContent='Pull the ribbon down to untie'; showHint(true);
-    if(!reduce){ try{ vSat.currentTime=0; }catch(e){} vSat.play().then(()=>on(vSat)).catch(()=>{}); }
+    if(!vSat.getAttribute('src')) vSat.src='satloop.mp4';
+    idle();
   } else if(mode==='rib'){
     mode='done'; showHint(false); vSat.pause(); off(vSat);
+    go(); if(!imCard.getAttribute('src')) imCard.src='card.jpg'; if(!vCard.getAttribute('src')) vCard.src='cardloop.mp4';
     fitK(); on(wrap);
     if(!reduce) vCard.play().then(()=>on(vCard)).catch(()=>{});
     requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.classList.add('out')));
@@ -369,14 +377,22 @@ function fitK(){ const cw=box.offsetWidth,ch=box.offsetHeight; if(cw&&ch&&W&&H) 
 let started=false;
 async function boot(){
   size(); addEventListener('resize',size); progress();
-  await pool(A.concat(OTHER),6);
-  A.forEach(n=>imgA.push(mkImg(url[n])));
-  vEnv.src=url['envloop.mp4']; vSat.src=url['satloop.mp4']; vCard.src=url['cardloop.mp4']; song.src=url['music.mp3'];
-  imCard.src=url['card.jpg']; $('cardBg').style.backgroundImage=`url(${url['card_blur.jpg']})`;
-  await decodeAll(imgA); paint();
-  vEnv.load(); vSat.load(); vCard.load();
-  got=TOTAL; progress(); setTimeout(()=>{ pct.style.opacity=0; enter.classList.add('show'); },350);
-  pool(B,4).then(()=>{ B.forEach(n=>imgB.push(mkImg(url[n]))); return decodeAll(imgB); });
+  $('cardBg').style.backgroundImage='url(card_blur.jpg)';
+  await run(KEY.map(i=>async()=>put(imgA,i,await loadImg(await grab(A[i])))),6);
+  paint(); song.src='music.mp3'; song.load();
+  got=TOTAL; progress(); setTimeout(()=>{ pct.style.opacity=0; enter.classList.add('show'); },250);
+  // behind the scenes, in the order the guest will need them
+  const half=others().filter((_,j)=>j%2===0), rest=others().filter((_,j)=>j%2===1);
+  await run(frames(imgA,A,half),6);
+  await run(frames(imgB,B,KEY),6);
+  await run(frames(imgA,A,rest),6);
+  if(mode==='env'){ vEnv.src='envloop.mp4'; vEnv.addEventListener('canplay',()=>{ if(mode==='env') backToIdle(); },{once:true}); }
+  if(!imCard.getAttribute('src')) imCard.src='card.jpg';
+  await run(frames(imgB,B,half),6);
+  await run(frames(imgB,B,rest),6);
+  go();
+  if(mode!=='done'&&!vSat.getAttribute('src')){ vSat.src='satloop.mp4'; vSat.addEventListener('canplay',()=>{ if(mode==='rib') backToIdle(); },{once:true}); }
+  if(!vCard.getAttribute('src')) vCard.src='cardloop.mp4';
 }
 boot();
 
@@ -384,7 +400,7 @@ let playing=false;
 function startMusic(){ if(!song.src) song.src='music.mp3'; song.volume=.85; const p=song.play(); if(p&&p.catch) p.catch(()=>{}); playing=true; mus.classList.add('on'); mus.classList.remove('off'); }
 mus.addEventListener('click',()=>{ if(playing){ song.pause(); playing=false; mus.classList.add('off'); } else { song.play().catch(()=>{}); playing=true; mus.classList.remove('off'); } });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&playing) song.pause(); else if(!document.hidden&&playing) song.play().catch(()=>{}); });
-enter.addEventListener('click',()=>{ startMusic(); started=true; $('loader').classList.add('done'); paint(); if(!reduce) vEnv.play().then(()=>on(vEnv)).catch(()=>{}); });
+enter.addEventListener('click',()=>{ startMusic(); started=true; $('loader').classList.add('done'); lastKey=''; paint(); idle(); });
 
 /* ---------- sections ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
