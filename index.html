@@ -4,53 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dania &amp; Abdulrahman</title>
+<meta name="description" content="You are cordially invited · Friday, 1st of January 2027 · Al-Yarmouk, Baghdad">
 <meta property="og:title" content="Dania &amp; Abdulrahman — Wedding Invitation">
 <meta property="og:description" content="You are cordially invited · Friday, 1st of January 2027 · Al-Yarmouk, Baghdad">
 <meta property="og:image" content="https://d8j0ntlcm91z4.cloudfront.net/user_3Bfu56ukVj4P7Gi58g7IZq4Yp13/hf_20261211_101345_95c35b84-c29d-4590-9982-48ca5ca1343b.png">
-<meta name="claude:search" content="A luxury animated wedding e-invitation in sculpted paper: a petal envelope with a burgundy wax seal opens on video, a satin ribbon unties to reveal an embossed card with the couple's names in calligraphy. Then a countdown, the venue, the celebration date and a dress code, with oud and qanun music. Burgundy, blush and champagne digital wedding invite.">
+<meta name="theme-color" content="#ecc9c4">
+<link rel="icon" href="seal.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/env.jpg">
+<link rel="preload" as="image" href="seal.png">
 <style>
-/* VOICE: royal, tender, hushed; one luxurious object at a time.
-   IDEA: a hand-sculpted paper invitation suite: envelope, satin wrap, embossed card, inserts.
-   PICTURE: full-bleed sculpted-paper renders that open on smooth 60fps video; the card settles back so its whole frame shows.
-   COLOUR and TYPE: blush + champagne paper, burgundy ink and wax; Pinyon Script for names and headings, Cormorant Garamond for text.
-   LAYOUT: full-screen opening, then a centred column of "inserts", each a card from the same suite. */
 :root{color-scheme:light;--paper:#f7ede4;--rose:#d49aa3;--wine:#5e1428;--wine2:#7a2440;--ink:#4a1221;--soft:#86565f}
 *{box-sizing:border-box;min-width:0;margin:0}
-html{background:var(--paper)}
-body{background:var(--paper);color:var(--ink);font:19px/1.65 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html{background:#ecc9c4}
+body{background:var(--paper);color:var(--ink);font:19px/1.65 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body.locked{overflow:hidden;height:100svh}
 .script{font-family:"Pinyon Script",cursive;font-weight:400}
-.press{color:var(--wine);text-shadow:0 1px 0 rgba(255,255,255,.65),0 -1px 0 rgba(70,10,25,.16)}
+.press{color:var(--wine);text-shadow:0 1px 0 rgba(255,255,255,.65)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body class="locked">
 
-<style>
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 40%,#faece8,#efd0cb 60%,#e4bab5);transition:opacity .9s ease,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+.ld{display:grid;justify-items:center;gap:14px;text-align:center;padding:24px}
+.ringwrap{position:relative;width:176px;height:176px}
+.ringwrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap .track{fill:none;stroke:rgba(94,20,40,.12);stroke-width:2}
+.ringwrap .bar{fill:none;stroke:var(--wine);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:540;stroke-dashoffset:540;transition:stroke-dashoffset .35s ease-out}
+.ringwrap img{position:absolute;left:24px;top:24px;width:128px;height:128px;animation:float 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(60,0,15,.3))}
+@keyframes float{50%{transform:translateY(-5px) rotate(-4deg)}}
+.ld .names{font-family:"Pinyon Script",cursive;font-size:clamp(38px,11vw,52px);line-height:1.2;color:var(--wine);margin-top:6px}
+.ld .names em{font:italic 400 .62em "Cormorant Garamond",serif;color:#a85a6c;padding:0 .12em}
+.ld .pct{font:italic 500 17px "Cormorant Garamond",serif;color:var(--soft);min-height:24px}
+#enter{margin-top:6px;min-height:50px;padding:10px 34px 12px;border-radius:999px;border:0;background:var(--wine);color:#fbeee8;font:500 19px "Cormorant Garamond",serif;box-shadow:0 10px 24px -10px rgba(94,20,40,.7);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;pointer-events:none}
+#enter.show{opacity:1;transform:none;pointer-events:auto;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 10px 30px -6px rgba(94,20,40,.85)}}
+#enter:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+
+/* opening stage */
 #stage{position:relative;height:100svh;overflow:hidden;background:#e9cfcb}
-#stage>img,#stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .28s linear}
+#stage>img,#stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s linear}
 #stage .on{opacity:1}
 #cardWrap{position:absolute;inset:0;display:grid;place-items:center;opacity:0;overflow:hidden}
 #cardWrap.on{opacity:1}
-#cardBg{position:absolute;inset:-40px;background:url(https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/card_blur.jpg) center/cover}
+#cardBg{position:absolute;inset:-40px;background:#ecc9c4 center/cover}
 #cardBg::after{content:"";position:absolute;inset:0;background:rgba(239,206,200,.5)}
-#cardBox{position:relative;width:min(100vw,calc(100svh * 1520 / 2688));aspect-ratio:1520/2688;container-type:inline-size;transform:scale(var(--k,1.22));transition:transform 1.9s cubic-bezier(.65,0,.25,1),box-shadow 1.9s}
-#cardWrap.out #cardBox{transform:scale(1);box-shadow:0 22px 50px -18px rgba(94,20,40,.45)}
+#cardBox{position:relative;width:min(100vw,calc(100svh * 1520 / 2688));aspect-ratio:1520/2688;container-type:inline-size;transform:scale(var(--k,1.22));transition:transform 1.9s cubic-bezier(.65,0,.25,1);box-shadow:0 22px 50px -18px rgba(94,20,40,.45);will-change:transform}
+#cardWrap.out #cardBox{transform:scale(1)}
 #cardBox>img,#cardBox>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 #cardBox>video{opacity:0;transition:opacity .8s}
 #cardBox>video.on{opacity:1}
 #tapzone{position:absolute;inset:0;z-index:5;border:0;background:none;cursor:pointer}
 #tapzone:focus-visible{outline:3px solid var(--wine);outline-offset:-8px}
-.ring{position:absolute;left:50%;top:50%;width:min(34vw,150px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:4;pointer-events:none;transition:opacity .5s}
+.ring{position:absolute;left:50%;top:50%;width:min(34vw,150px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:4;pointer-events:none;transition:opacity .4s}
 .ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,240,235,.9);animation:pulse 2.4s ease-out infinite}
 .ring::after{animation-delay:1.2s}
 @keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-.cue{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom));z-index:6;text-align:center;pointer-events:none;transition:opacity .6s}
-.cue span{display:inline-block;padding:7px 22px 9px;border-radius:999px;background:rgba(94,20,40,.78);color:#fbeee8;font:italic 500 18px/1.3 "Cormorant Garamond",serif;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(60,10,20,.25)}
-/* card text: sized to the card itself, so it always sits inside the frame */
+.cue{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom));z-index:6;text-align:center;pointer-events:none;transition:opacity .4s}
+.cue span{display:inline-block;padding:7px 22px 9px;border-radius:999px;background:rgba(94,20,40,.85);color:#fbeee8;font:italic 500 18px/1.3 "Cormorant Garamond",serif;box-shadow:0 6px 20px rgba(60,10,20,.25)}
 #cardtext{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-51%);width:68cqw;text-align:center;pointer-events:none}
 #cardtext>*{opacity:0}
 .bism{font:italic 400 3.7cqw/1.45 "Cormorant Garamond",serif;color:var(--soft)}
@@ -61,27 +72,109 @@ body.locked{overflow:hidden;height:100svh}
 .dt{margin-top:4.6cqw;font:500 4.3cqw/1.4 "Cormorant Garamond",serif}
 .dt b{display:block;font:600 5.4cqw/1.35 "Cormorant Garamond",serif;color:var(--wine)}
 .pl{margin-top:1cqw;font:italic 500 4.6cqw/1.4 "Cormorant Garamond",serif;color:var(--soft)}
-.read #cardtext>*{animation:rise 1.3s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-.read .bism{animation-delay:.1s}.read .fam{animation-delay:.35s}.read .n1{animation-delay:.6s}.read .amp{animation-delay:.95s}.read .n2{animation-delay:1.2s}.read .inv{animation-delay:1.5s}.read .dt{animation-delay:1.75s}.read .pl{animation-delay:1.95s}
-.down{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:30px;height:48px;border:1.5px solid rgba(94,20,40,.5);border-radius:18px;opacity:0;transition:opacity 1s 2.6s}
+.read #cardtext>*{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.read .bism{animation-delay:.05s}.read .fam{animation-delay:.25s}.read .n1{animation-delay:.45s}.read .amp{animation-delay:.7s}.read .n2{animation-delay:.9s}.read .inv{animation-delay:1.15s}.read .dt{animation-delay:1.35s}.read .pl{animation-delay:1.5s}
+.down{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:30px;height:48px;border:1.5px solid rgba(94,20,40,.5);border-radius:18px;opacity:0;transition:opacity .8s 2s}
 .down::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--wine);animation:sc 1.8s ease-in-out infinite}
 @keyframes sc{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
 #stage.read .down{opacity:1}
+
+/* sections */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.title{font:500 clamp(40px,11vw,52px)/1.1 "Cormorant Garamond",serif}
+.stitle{font-size:clamp(50px,14vw,68px);line-height:1.15}
+.sub{font:italic 500 19px/1.5 "Cormorant Garamond",serif;color:var(--soft)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.04)}}
+.cd-band{position:relative;padding:58px 22px 48px;text-align:center;background:linear-gradient(180deg,#5e1428,#7a2440 60%,#6a1a31);color:#fbeee8;overflow:hidden}
+.cd-band .title{color:#f6dfd6}
+.plaque{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;margin:22px auto 0;padding:14px 10px 12px;background:linear-gradient(180deg,#fbf2ea,#f1e0d3);color:var(--wine);border-radius:6px;box-shadow:0 10px 30px rgba(30,0,10,.35),inset 0 0 0 5px #fbf2ea,inset 0 0 0 6.5px var(--rose)}
+.plaque div{border-inline-start:1px solid rgba(212,154,163,.6);overflow:hidden}.plaque div:first-child{border:0}
+.plaque b{display:block;font:500 clamp(30px,8.5vw,40px)/1.1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums}
+.plaque span{font:italic 500 15px "Cormorant Garamond",serif;color:var(--soft)}
+.soon{margin-top:18px;font-size:36px;line-height:1.3;color:#f3cfc8}
+.pearl{position:relative;padding:64px 22px;background:#f1d6d3 url(pearl.jpg) center/cover;text-align:center}
+.oval{position:relative;width:min(88vw,430px);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;box-shadow:0 20px 40px -18px rgba(94,20,40,.45)}
+.oval img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+.oval .halo{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 64%,rgba(255,248,244,.35) 75%,transparent 86%);animation:spin 10s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+.oval .in{position:absolute;inset:26% 27%;display:grid;place-content:center;text-align:center}
+.oval .mono{font-size:clamp(46px,13vw,64px);line-height:1.1}
+.oval .mono em{font:italic 400 .62em "Cormorant Garamond",serif;color:#a85a6c;padding:0 .14em;vertical-align:.12em}
+.oval .verse{font:italic 500 clamp(15px,4vw,18px)/1.45 "Cormorant Garamond",serif;margin-top:4px}
+.oval .ref{font:500 13px "Cormorant Garamond",serif;color:var(--soft);margin-top:4px}
+.loc{padding:70px 22px 64px;text-align:center;background:linear-gradient(180deg,var(--paper),#f2d9d4)}
+.loc .place{display:block;font-size:clamp(54px,15vw,74px);line-height:1.2;margin-top:2px}
+.loc p.txt{max-width:440px;margin:12px auto 0;font:20px/1.6 "Cormorant Garamond",serif}
+.art{position:relative;width:min(100%,520px);margin:26px auto 0;overflow:hidden;-webkit-mask:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%)}
+.art img{display:block;width:100%;animation:kb 14s ease-in-out infinite alternate}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 26px 10px;border-radius:999px;font:500 18px "Cormorant Garamond",serif;text-decoration:none;cursor:pointer;border:1px solid var(--wine);background:transparent;color:var(--wine)}
+.btn.f{background:var(--wine);color:#fbeee8}
+.btn:active{transform:scale(.97)}.btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.day{position:relative;display:grid;place-items:center;min-height:100svh;padding:clamp(130px,20svh,180px) 0 90px;text-align:center;overflow:hidden;background:#f1ddd2}
+.day .bg{position:absolute;inset:0;background:url(drapes.jpg) center/cover;transform:scale(calc(1.1 - var(--p,0) * .1));will-change:transform}
+.day .inner{position:relative;width:min(56vw,320px)}
+.day .when{margin-top:20px;font:500 21px/1.5 "Cormorant Garamond",serif}
+.day .when b{display:block;font-size:clamp(40px,11vw,54px);line-height:1.2;font-weight:400;color:var(--wine)}
+.day .rule{width:70px;height:1px;margin:22px auto;background:var(--rose)}
+.day p.txt{font:italic 500 19px/1.6 "Cormorant Garamond",serif}
+.dress{padding:70px 18px 84px;background:linear-gradient(180deg,#f2d9d4,var(--paper))}
+.frame{position:relative;max-width:440px;margin:0 auto;padding:54px 26px 70px;text-align:center;background:#fbf4ee;border-radius:180px 180px 14px 14px;box-shadow:0 20px 40px -22px rgba(94,20,40,.5),inset 0 0 0 8px #fbf4ee,inset 0 0 0 9.5px var(--rose),inset 0 0 0 13px #fbf4ee,inset 0 0 0 14px rgba(94,20,40,.35)}
+.frame .pic{width:78%;margin:12px auto 0;-webkit-mask:radial-gradient(ellipse 62% 62% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 62% at 50% 50%,#000 62%,transparent 100%)}
+.frame .pic img{display:block;width:100%}
+.frame .kind{font-size:38px;line-height:1.3;color:var(--wine2)}
+.frame p{font:italic 500 19px/1.55 "Cormorant Garamond",serif;margin-top:8px}
+.sw{display:flex;justify-content:center;gap:20px;margin-top:18px}
+.sw div{display:grid;justify-items:center;gap:6px;font:500 15px "Cormorant Garamond",serif;color:var(--soft)}
+.sw i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 2px 4px rgba(255,255,255,.5),0 4px 10px rgba(94,20,40,.25)}
+.frame .seal{position:absolute;bottom:-30px;left:50%;margin-left:-39px;width:78px;filter:drop-shadow(0 6px 8px rgba(60,0,15,.35))}
+.end{position:relative;padding:90px 22px calc(110px + env(safe-area-inset-bottom));text-align:center;background:#f4e3dc url(pearl.jpg) center/cover}
+.end::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,237,228,.92),rgba(247,237,228,.55) 40%,rgba(247,237,228,.85))}
+.end>*{position:relative}
+.end .seal{width:110px;margin:0 auto 18px;display:block;filter:drop-shadow(0 6px 8px rgba(60,0,15,.35))}
+.end h2{font-size:clamp(44px,12vw,60px);line-height:1.2}
+.end p{font:italic 500 20px/1.6 "Cormorant Garamond",serif;color:var(--soft);margin-top:10px}
+.end .sig{margin-top:18px;font:400 clamp(40px,11vw,52px)/1.25 "Pinyon Script",cursive;color:var(--wine)}
+.end .sig em{font:italic 400 .7em "Cormorant Garamond",serif;color:#a85a6c}
+#copyMsg{display:block;min-height:22px;margin-top:10px;font:italic 500 16px "Cormorant Garamond",serif;color:var(--wine)}
+#mus{position:fixed;z-index:30;bottom:calc(18px + env(safe-area-inset-bottom));right:18px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,238,232,.6);background:rgba(94,20,40,.88);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(60,10,20,.3)}
+#mus.on{display:grid}
+#mus .bars{display:flex;gap:3px;align-items:flex-end;height:18px}
+#mus .bars i{width:3px;height:18px;background:#fbeee8;border-radius:2px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+#mus .bars i:nth-child(2){animation-delay:.2s}#mus .bars i:nth-child(3){animation-delay:.4s}#mus .bars i:nth-child(4){animation-delay:.1s}
+#mus.off .bars i{animation:none;transform:scaleY(.18)}
+@keyframes eq{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
 </style>
+</head>
+<body class="locked">
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld">
+    <div class="ringwrap">
+      <svg viewBox="0 0 176 176" aria-hidden="true"><circle class="track" cx="88" cy="88" r="86"/><circle class="bar" id="bar" cx="88" cy="88" r="86"/></svg>
+      <img src="seal.png" alt="">
+    </div>
+    <p class="names">Dania <em>&amp;</em> Abdulrahman</p>
+    <p class="pct" id="pct">Preparing your invitation…</p>
+    <button id="enter">Open the invitation</button>
+  </div>
+</div>
+
 <section id="stage" aria-label="Invitation">
-  <img id="imgEnv" class="on" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/env.jpg" alt="A sculpted paper envelope of orchid and rose petals sealed with burgundy wax">
-  <video id="vEnv" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/envloop.mp4" muted playsinline loop preload="auto"></video>
-  <video id="v1" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/open1.mp4" muted playsinline preload="auto"></video>
-  <img id="imgSatin" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/satin.jpg" alt="">
-  <video id="vSat" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/satloop.mp4" muted playsinline loop preload="auto"></video>
-  <video id="v2" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/open2.mp4" muted playsinline preload="auto"></video>
+  <img id="imgEnv" class="on" alt="A sculpted paper envelope of orchid and rose petals sealed with burgundy wax">
+  <video id="vEnv" muted playsinline loop preload="auto"></video>
+  <video id="v1" muted playsinline preload="auto"></video>
+  <img id="imgSatin" alt="">
+  <video id="vSat" muted playsinline loop preload="auto"></video>
+  <video id="v2" muted playsinline preload="auto"></video>
   <div id="cardWrap">
     <div id="cardBg"></div>
     <div id="cardBox">
-      <img src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/card.jpg" alt="The invitation card">
-      <video id="vCard" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/cardloop.mp4" muted playsinline loop preload="auto"></video>
-      <div id="cardtext" class="press" aria-live="polite">
+      <img id="imgCard" alt="The invitation card">
+      <video id="vCard" muted playsinline loop preload="auto"></video>
+      <div id="cardtext" class="press">
         <p class="bism">In the name of God,<br>the Most Gracious, the Most Merciful</p>
         <p class="fam">Together with their families</p>
         <span class="nm n1 script">Dania</span>
@@ -94,84 +187,32 @@ body.locked{overflow:hidden;height:100svh}
     </div>
   </div>
   <div class="ring" id="ring"></div>
-  <button id="tapzone" aria-label="Open the invitation"></button>
+  <button id="tapzone" aria-label="Open the envelope"></button>
   <div class="cue" id="cue"><span id="cueTxt">Tap the seal to open</span></div>
   <div class="down" aria-hidden="true"></div>
 </section>
 
-<style>
-.rv{opacity:0;transform:translateY(34px);filter:blur(5px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1),filter 1.2s}
-.rv.in{opacity:1;transform:none;filter:none}
-.title{font:500 clamp(40px,11vw,52px)/1.1 "Cormorant Garamond",serif}
-.stitle{font-size:clamp(50px,14vw,68px);line-height:1.15}
-.sub{font:italic 500 19px/1.5 "Cormorant Garamond",serif;color:var(--soft)}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.04)}}
-@keyframes sheen{0%{background-position:160% 0}55%,100%{background-position:-70% 0}}
-.cd-band{position:relative;padding:58px 22px 48px;text-align:center;background:linear-gradient(180deg,#5e1428,#7a2440 60%,#6a1a31);color:#fbeee8;overflow:hidden}
-.cd-band::before{content:"";position:absolute;inset:0;background:url(https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/pearl.jpg) center/cover;opacity:.16;mix-blend-mode:screen}
-.cd-band>*{position:relative}
-.cd-band .title{color:#f6dfd6}
-.plaque{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;margin:22px auto 0;padding:14px 10px 12px;background:linear-gradient(180deg,#fbf2ea,#f1e0d3);color:var(--wine);border-radius:6px;box-shadow:0 10px 30px rgba(30,0,10,.35),inset 0 0 0 5px #fbf2ea,inset 0 0 0 6.5px var(--rose);
-  -webkit-mask:radial-gradient(circle 10px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
-.plaque div{border-inline-start:1px solid rgba(212,154,163,.6);overflow:hidden}.plaque div:first-child{border:0}
-.plaque b{display:block;font:500 clamp(30px,8.5vw,40px)/1.1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums}
-.plaque span{font:italic 500 15px "Cormorant Garamond",serif;color:var(--soft)}
-.soon{margin-top:18px;font-size:36px;line-height:1.3;color:#f3cfc8}
-</style>
 <section class="cd-band">
   <h2 class="title rv">Countdown</h2>
   <div class="plaque rv" role="timer"><div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div><div><b id="m">0</b><span>Minutes</span></div><div><b id="s">0</b><span>Seconds</span></div></div>
   <p class="soon script rv">See you soon</p>
 </section>
 
-<style>
-.pearl{position:relative;padding:64px 22px;background:url(https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/pearl.jpg) center/cover;text-align:center}
-.oval{position:relative;width:min(88vw,430px);aspect-ratio:1;margin:0 auto;border-radius:50%}
-.oval img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 20px 40px -18px rgba(94,20,40,.45);animation:kb 16s ease-in-out infinite alternate}
-.oval .halo{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,246,240,.7) 74%,transparent 86%);mix-blend-mode:soft-light;animation:spin 10s linear infinite;pointer-events:none}
-@keyframes spin{to{transform:rotate(1turn)}}
-.oval .in{position:absolute;inset:26% 27%;display:grid;place-content:center;text-align:center}
-.oval .mono{font-size:clamp(46px,13vw,64px);line-height:1.1}
-.oval .mono em{font:italic 400 .62em "Cormorant Garamond",serif;color:#a85a6c;padding:0 .14em;vertical-align:.12em}
-.oval .verse{font:italic 500 clamp(15px,4vw,18px)/1.45 "Cormorant Garamond",serif;margin-top:4px}
-.oval .ref{font:500 13px "Cormorant Garamond",serif;color:var(--soft);margin-top:4px}
-</style>
 <section class="pearl">
-  <div class="oval rv"><img src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/oval.jpg" alt="" loading="lazy"><div class="halo"></div>
+  <div class="oval rv"><img src="oval.jpg" alt="" loading="lazy"><div class="halo"></div>
     <div class="in press"><div class="mono script">D<em>&amp;</em>A</div><p class="verse">“…and He placed between you affection and mercy”</p><p class="ref">Qur’an 30:21</p></div>
   </div>
 </section>
 
-<style>
-.loc{padding:70px 22px 64px;text-align:center;background:linear-gradient(180deg,var(--paper),#f2d9d4)}
-.loc .place{display:block;font-size:clamp(54px,15vw,74px);line-height:1.2;margin-top:2px}
-.loc p.txt{max-width:440px;margin:12px auto 0;font:20px/1.6 "Cormorant Garamond",serif;color:var(--ink)}
-.art{position:relative;width:min(100%,520px);margin:26px auto 0;overflow:hidden;-webkit-mask:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%)}
-.art img{display:block;width:100%;animation:kb 14s ease-in-out infinite alternate}
-.art::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,250,245,.6) 50%,transparent 60%) 160% 0/260% 100% no-repeat;mix-blend-mode:soft-light;animation:sheen 8s ease-in-out infinite}
-.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 26px 10px;border-radius:999px;font:500 18px "Cormorant Garamond",serif;text-decoration:none;cursor:pointer;border:1px solid var(--wine);background:transparent;color:var(--wine);transition:transform .2s}
-.btn.f{background:var(--wine);color:#fbeee8;box-shadow:0 8px 20px -8px rgba(94,20,40,.6)}
-.btn:active{transform:scale(.97)}.btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-</style>
 <section class="loc">
   <h2 class="title press rv">Location</h2>
   <span class="place script press rv">Al-Yarmouk</span>
   <p class="sub rv">Baghdad, Iraq</p>
   <p class="txt rv">In the heart of Baghdad, surrounded by the people we love most, we will gather to celebrate the beginning of our forever.</p>
-  <div class="art rv"><img src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/venue.jpg" alt="A sculpted paper palace with domes, arches, palms and a fountain" loading="lazy"></div>
+  <div class="art rv"><img src="venue.jpg" alt="A sculpted paper palace with domes, arches, palms and a fountain" loading="lazy"></div>
   <div class="btns rv"><a class="btn f" id="mapBtn" target="_blank" rel="noopener">View on map</a><a class="btn" id="calBtn" target="_blank" rel="noopener">Add to calendar</a></div>
 </section>
 
-<style>
-.day{position:relative;display:grid;place-items:center;min-height:100svh;padding:clamp(130px,20svh,180px) 0 90px;text-align:center;overflow:hidden;background:#f1ddd2}
-.day .bg{position:absolute;inset:0;background:url(https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/drapes.jpg) center/cover;transform:scale(calc(1.12 - var(--p,0) * .12));will-change:transform}
-.day .inner{position:relative;width:min(56vw,320px)}
-.day .when{margin-top:20px;font:500 21px/1.5 "Cormorant Garamond",serif}
-.day .when b{display:block;font-size:clamp(40px,11vw,54px);line-height:1.2;font-weight:400;color:var(--wine)}
-.day .rule{width:70px;height:1px;margin:22px auto;background:var(--rose)}
-.day p.txt{font:italic 500 19px/1.6 "Cormorant Garamond",serif}
-</style>
 <section class="day" id="day">
   <div class="bg"></div>
   <div class="inner">
@@ -182,128 +223,133 @@ body.locked{overflow:hidden;height:100svh}
   </div>
 </section>
 
-<style>
-.dress{padding:70px 18px 84px;background:linear-gradient(180deg,#f2d9d4,var(--paper))}
-.frame{position:relative;max-width:440px;margin:0 auto;padding:54px 26px 70px;text-align:center;background:#fbf4ee;border-radius:180px 180px 14px 14px;box-shadow:0 20px 40px -22px rgba(94,20,40,.5),inset 0 0 0 8px #fbf4ee,inset 0 0 0 9.5px var(--rose),inset 0 0 0 13px #fbf4ee,inset 0 0 0 14px rgba(94,20,40,.35)}
-.frame .pic{width:78%;margin:12px auto 0;-webkit-mask:radial-gradient(ellipse 62% 62% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 62% at 50% 50%,#000 62%,transparent 100%)}
-.frame .pic img{display:block;width:100%}
-.frame .kind{font-size:38px;line-height:1.3;color:var(--wine2)}
-.frame p{font:italic 500 19px/1.55 "Cormorant Garamond",serif;margin-top:8px}
-.sw{display:flex;justify-content:center;gap:20px;margin-top:18px}
-.sw div{display:grid;justify-items:center;gap:6px;font:500 15px "Cormorant Garamond",serif;color:var(--soft)}
-.sw i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 2px 4px rgba(255,255,255,.5),0 4px 10px rgba(94,20,40,.25)}
-.seal{filter:drop-shadow(0 6px 8px rgba(60,0,15,.35))}
-.frame .seal{position:absolute;bottom:-30px;left:50%;margin-left:-39px;width:78px}
-</style>
 <section class="dress">
   <div class="frame rv">
     <h2 class="title press">Dress Code</h2>
     <p class="kind script">Formal Attire</p>
-    <div class="pic"><img src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/dress.jpg" alt="A sculpted paper gown and suit on hangers" loading="lazy"></div>
+    <div class="pic"><img src="dress.jpg" alt="A sculpted paper gown and suit on hangers" loading="lazy"></div>
     <p>We would love for you to wear the colours of our celebration</p>
     <div class="sw"><div><i style="background:#5e1428"></i>Burgundy</div><div><i style="background:#e8c3c4"></i>Blush</div><div><i style="background:#f2e4d3"></i>Champagne</div></div>
-    <img class="seal" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/seal.png" alt="" loading="lazy">
+    <img class="seal" src="seal.png" alt="" loading="lazy">
   </div>
 </section>
 
-<style>
-.end{position:relative;padding:90px 22px calc(110px + env(safe-area-inset-bottom));text-align:center;background:url(https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/pearl.jpg) center/cover}
-.end::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,237,228,.92),rgba(247,237,228,.55) 40%,rgba(247,237,228,.85))}
-.end>*{position:relative}
-.end .seal{width:110px;margin:0 auto 18px;display:block}
-.end h2{font-size:clamp(44px,12vw,60px);line-height:1.2}
-.end p{font:italic 500 20px/1.6 "Cormorant Garamond",serif;color:var(--soft);margin-top:10px}
-.end .sig{margin-top:18px;font:400 clamp(40px,11vw,52px)/1.25 "Pinyon Script",cursive;color:var(--wine)}
-.end .sig em{font:italic 400 .7em "Cormorant Garamond",serif;color:#a85a6c}
-#copyMsg{display:block;min-height:22px;margin-top:10px;font:italic 500 16px "Cormorant Garamond",serif;color:var(--wine)}
-</style>
 <section class="end">
-  <img class="seal rv" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/seal.png" alt="" loading="lazy">
+  <img class="seal rv" src="seal.png" alt="" loading="lazy">
   <h2 class="script press rv">With love</h2>
   <p class="rv">Your presence will make our joy complete.<br>We can’t wait to celebrate with you.</p>
   <p class="sig press rv">Dania <em>&amp;</em> Abdulrahman</p>
-  <div class="btns rv"><button class="btn" id="copyBtn">Copy invitation link</button></div>
+  <div class="btns rv"><button class="btn" id="copyBtn">Share invitation</button></div>
   <span id="copyMsg" aria-live="polite"></span>
 </section>
 
-<style>
-#mus{position:fixed;z-index:30;bottom:calc(18px + env(safe-area-inset-bottom));right:18px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,238,232,.6);background:rgba(94,20,40,.82);display:none;place-items:center;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(60,10,20,.3)}
-#mus.on{display:grid}
-#mus .bars{display:flex;gap:3px;align-items:flex-end;height:18px}
-#mus .bars i{width:3px;background:#fbeee8;border-radius:2px;animation:eq 1s ease-in-out infinite}
-#mus .bars i:nth-child(2){animation-delay:.2s}#mus .bars i:nth-child(3){animation-delay:.4s}#mus .bars i:nth-child(4){animation-delay:.1s}
-#mus.off .bars i{animation:none;height:3px}
-@keyframes eq{0%,100%{height:4px}50%{height:18px}}
-</style>
 <button id="mus" aria-label="Play or pause music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
-<audio id="song" src="https://cdn.jsdelivr.net/gh/alinasser21001b-blip/ahmed-workspace@3fef6c4c3a86da8589f0d5874551ce90f0852a17/music.mp3" loop preload="auto"></audio>
+<audio id="song" loop preload="auto"></audio>
 
 <script>
 {
-const $ = id => document.getElementById(id);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EVENT = {date:'2027-01-01T00:00:00+03:00', title:'Wedding of Dania & Abdulrahman', place:'Al-Yarmouk, Baghdad'};
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EVENT={date:'2027-01-01T00:00:00+03:00',title:'Wedding of Dania & Abdulrahman',place:'Al-Yarmouk, Baghdad'};
+const on=el=>el.classList.add('on'), off=el=>el.classList.remove('on');
+const stage=$('stage'), box=$('cardBox'), wrap=$('cardWrap'), tap=$('tapzone'), cue=$('cue'), cueTxt=$('cueTxt'), ring=$('ring');
+const v1=$('v1'), v2=$('v2'), vSat=$('vSat'), vEnv=$('vEnv'), vCard=$('vCard'), imEnv=$('imgEnv'), imSat=$('imgSatin'), imCard=$('imgCard'), song=$('song'), mus=$('mus');
 
-/* music */
-const song=$('song'), mus=$('mus'); let playing=false;
-function startMusic(){ song.volume=0; const p=song.play(); if(p&&p.then) p.then(()=>{ let v=0; const f=setInterval(()=>{ v=Math.min(.8,v+.03); song.volume=v; if(v>=.8) clearInterval(f); },110); }).catch(()=>{});
-  playing=true; mus.classList.add('on'); mus.classList.remove('off'); }
+/* ---------- preload everything the opening needs, with real progress ---------- */
+const FILES={"env.jpg": 711302, "satin.jpg": 647000, "card.jpg": 582277, "card_blur.jpg": 6899, "envloop.mp4": 2134571, "open1.mp4": 3543551, "satloop.mp4": 2066183, "open2.mp4": 1964229, "cardloop.mp4": 2354221, "music.mp3": 1440749};
+const TOTAL=Object.values(FILES).reduce((a,b)=>a+b,0);
+const urls={}; let got=0;
+const bar=$('bar'), pct=$('pct'), enter=$('enter');
+function progress(){ const p=Math.min(1,got/TOTAL); bar.style.strokeDashoffset=(540*(1-p)).toFixed(1); pct.textContent=p<1?'Preparing your invitation… '+Math.round(p*100)+'%':'Your invitation is ready'; }
+async function grab(name){
+  try{
+    const r=await fetch(name,{cache:'force-cache'}); if(!r.ok||!r.body) throw 0;
+    const rd=r.body.getReader(), parts=[]; let n=0;
+    for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); n+=value.length; got+=value.length; progress(); }
+    got+=Math.max(0,FILES[name]-n); progress();
+    urls[name]=URL.createObjectURL(new Blob(parts,{type:r.headers.get('content-type')||''}));
+  }catch(e){ got+=FILES[name]; progress(); urls[name]=name; }
+}
+async function pool(list,k){ const q=list.slice(); await Promise.all(Array.from({length:k},async()=>{ while(q.length) await grab(q.shift()); })); }
+function warm(v){ return new Promise(res=>{ const done=()=>res(); v.addEventListener('loadeddata',done,{once:true}); v.addEventListener('error',done,{once:true}); v.load(); setTimeout(done,4000); }); }
+function prime(v){ const p=v.play(); if(p&&p.then) return p.then(()=>{ v.pause(); v.currentTime=0; }).catch(()=>{}); return Promise.resolve(); }
+let ready=false;
+async function boot(){
+  progress();
+  await pool(Object.keys(FILES),4);
+  imEnv.src=urls['env.jpg']; imSat.src=urls['satin.jpg']; imCard.src=urls['card.jpg']; $('cardBg').style.backgroundImage=`url(${urls['card_blur.jpg']})`;
+  vEnv.src=urls['envloop.mp4']; v1.src=urls['open1.mp4']; vSat.src=urls['satloop.mp4']; v2.src=urls['open2.mp4']; vCard.src=urls['cardloop.mp4']; song.src=urls['music.mp3'];
+  await Promise.all([imEnv.decode().catch(()=>{}),imSat.decode().catch(()=>{}),imCard.decode().catch(()=>{}),warm(vEnv),warm(v1),warm(vSat),warm(v2),warm(vCard)]);
+  await Promise.all([prime(v1),prime(v2)]);
+  ready=true; got=TOTAL; progress(); enter.classList.add('show');
+}
+boot();
+setTimeout(()=>{ if(!ready){ ['env.jpg','satin.jpg','card.jpg'].forEach(n=>urls[n]=urls[n]||n);
+  if(!imEnv.src) imEnv.src='env.jpg'; if(!imSat.src) imSat.src='satin.jpg'; if(!imCard.src) imCard.src='card.jpg';
+  [['envloop.mp4',vEnv],['open1.mp4',v1],['satloop.mp4',vSat],['open2.mp4',v2],['cardloop.mp4',vCard],['music.mp3',song]].forEach(([n,el])=>{ if(!el.src) el.src=n; });
+  enter.classList.add('show'); } },30000);
+
+/* ---------- music: started by a tap, so every phone allows it ---------- */
+let playing=false;
+function startMusic(){ if(!song.src) song.src='music.mp3'; song.volume=.85; const p=song.play(); if(p&&p.catch) p.catch(()=>{}); playing=true; mus.classList.add('on'); mus.classList.remove('off'); }
 mus.addEventListener('click',()=>{ if(playing){ song.pause(); playing=false; mus.classList.add('off'); } else { song.play().catch(()=>{}); playing=true; mus.classList.remove('off'); } });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&playing) song.pause(); else if(!document.hidden&&playing) song.play().catch(()=>{}); });
 
-/* card scale: starts exactly at full-screen size (matches the video's last frame), then settles to show the whole frame */
-const stage=$('stage'), box=$('cardBox'), wrap=$('cardWrap');
-function fitK(){ const W=stage.clientWidth, H=stage.clientHeight, cw=box.offsetWidth, ch=box.offsetHeight; if(cw&&ch) box.style.setProperty('--k',Math.max(W/cw,H/ch).toFixed(4)); }
+enter.addEventListener('click',()=>{
+  startMusic();
+  $('loader').classList.add('done');
+  if(!reduce){ vEnv.play().then(()=>on(vEnv)).catch(()=>{}); }
+  cue.style.opacity=1; ring.style.opacity=1;
+});
+cue.style.opacity=0; ring.style.opacity=0;
+
+/* ---------- card scale: starts at full-screen size, settles to show the whole frame ---------- */
+function fitK(){ const W=stage.clientWidth,H=stage.clientHeight,cw=box.offsetWidth,ch=box.offsetHeight; if(cw&&ch) box.style.setProperty('--k',Math.max(W/cw,H/ch).toFixed(4)); }
 fitK(); addEventListener('resize',fitK);
 
-/* opening: frame-matched cuts between stills and 60fps clips */
-const tap=$('tapzone'), cue=$('cue'), cueTxt=$('cueTxt'), ring=$('ring');
-const v1=$('v1'), v2=$('v2'), vSat=$('vSat'), vEnv=$('vEnv'), vCard=$('vCard'), imEnv=$('imgEnv'), imSat=$('imgSatin');
-let step=0, satOK=true; vSat.addEventListener('error',()=>{ satOK=false; });
-/* living envelope while waiting for the first tap */
-if(!reduce){ const p0=vEnv.play(); if(p0&&p0.then) p0.then(()=>firstFrame(vEnv,()=>{ if(step===0) on(vEnv); })).catch(()=>{}); }
-const on=el=>el.classList.add('on'), off=el=>el.classList.remove('on');
-function firstFrame(v,cb){ if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(()=>cb()); else setTimeout(cb,60); }
-function playClip(v, fromEls, onEnd){
+/* ---------- opening ---------- */
+let step=0;
+function playClip(v,fromEls,onEnd){
   let done=false; const fin=()=>{ if(done) return; done=true; onEnd(); };
   v.addEventListener('ended',fin,{once:true}); v.addEventListener('error',fin,{once:true});
-  try{ v.currentTime=0; }catch(e){}
   const p=v.play();
-  const show=()=>firstFrame(v,()=>{ on(v); setTimeout(()=>fromEls.forEach(off),300); });
+  const show=()=>{ on(v); setTimeout(()=>fromEls.forEach(off),260); };
   if(p&&p.then) p.then(show).catch(fin); else show();
-  setTimeout(fin,16000);
+  setTimeout(fin,15000);
 }
 function busy(b){ cue.style.opacity=b?0:1; ring.style.opacity=b?0:1; tap.disabled=b; }
 tap.addEventListener('click',()=>{
-  if(step===0){ step=1; startMusic(); busy(true);
-    playClip(v1,[imEnv,vEnv],()=>{ vEnv.pause(); on(imSat); if(satOK) vSat.play().then(()=>firstFrame(vSat,()=>on(vSat))).catch(()=>{});
-      setTimeout(()=>off(v1),300); step=2; cueTxt.textContent='Tap the ribbon to untie'; busy(false); }); }
+  if(!playing) startMusic();
+  if(step===0){ step=1; busy(true);
+    playClip(v1,[imEnv,vEnv],()=>{ vEnv.pause(); on(imSat); vSat.play().then(()=>on(vSat)).catch(()=>{});
+      setTimeout(()=>off(v1),260); step=2; cueTxt.textContent='Tap the ribbon to untie'; busy(false); }); }
   else if(step===2){ step=3; busy(true);
-    playClip(v2,[imSat,vSat],()=>{ fitK(); on(wrap); setTimeout(()=>{ off(v2); vSat.pause(); },300); reveal(); }); }
+    playClip(v2,[imSat,vSat],()=>{ fitK(); on(wrap); setTimeout(()=>{ off(v2); vSat.pause(); },260); reveal(); }); }
 });
 function reveal(){ ring.style.display='none'; cue.style.display='none'; tap.style.display='none';
-  if(!reduce){ const pc=vCard.play(); if(pc&&pc.then) pc.then(()=>firstFrame(vCard,()=>on(vCard))).catch(()=>{}); }
+  if(!reduce) vCard.play().then(()=>on(vCard)).catch(()=>{});
   requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.classList.add('out')));
-  setTimeout(()=>{ box.classList.add('read'); stage.classList.add('read'); }, reduce?0:1500);
-  setTimeout(()=>document.body.classList.remove('locked'), 2600); }
+  setTimeout(()=>{ box.classList.add('read'); stage.classList.add('read'); }, reduce?0:1300);
+  setTimeout(()=>document.body.classList.remove('locked'),2300); }
 
-/* scroll reveal + curtain settle */
+/* ---------- sections ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const day=$('day'); let ticking=false;
-addEventListener('scroll',()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ ticking=false; const vh=innerHeight, r=day.getBoundingClientRect();
-  day.style.setProperty('--p',Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height*.35))).toFixed(3)); }); },{passive:true});
+addEventListener('scroll',()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ ticking=false; const vh=innerHeight,r=day.getBoundingClientRect();
+  if(r.bottom>0&&r.top<vh) day.style.setProperty('--p',Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height*.35))).toFixed(3)); }); },{passive:true});
 
-/* countdown with rolling digits */
 const target=new Date(EVENT.date).getTime(), last={};
-function setNum(id,val){ const el=$(id); if(last[id]===val) return; last[id]=val; el.textContent=val; if(!reduce&&el.animate) el.animate([{transform:'translateY(-45%)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'}); }
+function setNum(id,val){ const el=$(id); if(last[id]===val) return; last[id]=val; el.textContent=val; if(!reduce&&el.animate) el.animate([{transform:'translateY(-40%)',opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'}); }
 function tick(){ let ms=Math.max(0,target-Date.now()); const d=Math.floor(ms/864e5); ms-=d*864e5; const h=Math.floor(ms/36e5); ms-=h*36e5; const m=Math.floor(ms/6e4); const s=Math.floor((ms-m*6e4)/1e3);
   setNum('d',d); setNum('h',h); setNum('m',m); setNum('s',s); }
 tick(); setInterval(tick,1000);
 
-/* links */
 $('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Al-Yarmouk, Baghdad');
 $('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EVENT.title)+'&dates=20270101/20270102&location='+encodeURIComponent(EVENT.place)+'&details='+encodeURIComponent('With love, Dania & Abdulrahman');
-$('copyBtn').addEventListener('click',()=>{ const u=location.href.split('#')[0]; navigator.clipboard.writeText(u).then(()=>{$('copyMsg').textContent='Link copied ✓';},()=>{$('copyMsg').textContent=u;}); });
+$('copyBtn').addEventListener('click',()=>{ const u=location.href.split('#')[0];
+  if(navigator.share){ navigator.share({title:'Dania & Abdulrahman',url:u}).catch(()=>{}); return; }
+  navigator.clipboard.writeText(u).then(()=>{$('copyMsg').textContent='Link copied ✓';},()=>{$('copyMsg').textContent=u;}); });
 }
 </script>
 </body>
