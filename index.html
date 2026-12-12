@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دعوة عقد قران دانية</title>
-<meta name="description" content="Friday, 1st of January 2027 · يبدأ الاستقبال الساعة 3:00 عصراً · اليرموك – بغداد">
+<meta name="description" content="Friday, 1st of January 2027 · يبدأ الاستقبال الساعة 2:30 ظهراً · اليرموك – بغداد">
 <meta property="og:title" content="دعوة عقد قران دانية">
 <meta property="og:description" content="بكل مشاعر المحبة والسرور تدعوكم عائلة الدكتور علي طارق عبدالواحد لحضور عقد قران كريمتهم دانية · Friday, 1st of January 2027">
 <meta property="og:image" content="https://d8j0ntlcm91z4.cloudfront.net/user_3Bfu56ukVj4P7Gi58g7IZq4Yp13/hf_20261211_101345_95c35b84-c29d-4590-9982-48ca5ca1343b.png">
@@ -228,7 +228,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
         <p class="inv">بكل مشاعر المحبة والسرور، تتشرّف <b class="hn">عائلة الدكتور علي طارق عبدالواحد</b> بدعوتكم لحضور عقد قرآن كريمتهم</p>
         <span class="nm n2 ruq">دانية</span>
         <p class="dt">الجمعة<b class="en" dir="ltr">1st of January 2027</b></p>
-        <p class="tm">يبدأ الاستقبال الساعة 3:00 عصراً</p>
+        <p class="tm">يبدأ الاستقبال الساعة 2:30 ظهراً</p>
         <p class="pl">في بيت <b>الدكتور طارق عبدالواحد</b><br>اليرموك – بغداد</p>
       </div>
     </div>
@@ -255,7 +255,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
     <div class="pic"><img src="venue.jpg" alt="دار الاستقبال من الورق المنحوت بنافورة ونخيل" loading="lazy"></div>
     <p class="host">في بيت الدكتور طارق عبدالواحد</p>
     <p class="addr">بغداد · اليرموك</p>
-    <div class="times one"><div><span>يبدأ الاستقبال</span><b>3:00</b><i>عصراً</i></div></div>
+    <div class="times one"><div><span>يبدأ الاستقبال</span><b>2:30</b><i>ظهراً</i></div></div>
     <div class="btns"><a class="btn f ar" id="mapBtn" target="_blank" rel="noopener">الموقع على الخريطة</a><a class="btn ar" id="calBtn" target="_blank" rel="noopener">أضف إلى التقويم</a></div>
     <img class="seal" src="seal.png" alt="" loading="lazy">
   </div>
@@ -273,7 +273,6 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
 
 <section class="end">
   <img class="seal rv" src="seal.png" alt="" loading="lazy">
-  <p class="poem press rv" lang="ar" dir="rtl">مَا النَّاسُ إِلَّا العَاشِقُونَ ذَوُو الهَوَى<br>وَلَا خَيْرَ فِيمَنْ لَا يُحِبُّ وَيَعْشَق</p>
   <p class="sig ruq press rv" lang="ar">دانية</p>
   <div class="btns rv"><button class="btn" id="copyBtn">Share invitation</button></div>
   <span id="copyMsg" aria-live="polite"></span>
@@ -286,7 +285,7 @@ body:not(.go) .pearl,body:not(.go) .end,body:not(.go) .day .bg{background-image:
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EVENT={date:'2027-01-01T15:00:00+03:00',title:'عقد قران دانية',place:'بيت الدكتور طارق عبدالواحد، اليرموك، بغداد'};
+const EVENT={date:'2027-01-01T14:30:00+03:00',title:'عقد قران دانية',place:'بيت الدكتور طارق عبدالواحد، اليرموك، بغداد'};
 const on=el=>el.classList.add('on'), off=el=>el.classList.remove('on');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const stage=$('stage'), cv=$('scrub'), cx=cv.getContext('2d'), vEnv=$('vEnv'), vSat=$('vSat'), vCard=$('vCard'), imCard=$('imgCard');
@@ -430,7 +429,7 @@ function tick(){ let ms=Math.max(0,tgt-Date.now()); const d=Math.floor(ms/864e5)
   setNum('d',d); setNum('h',h); setNum('m',m); setNum('s',s); }
 tick(); setInterval(tick,1000);
 $('mapBtn').href='https://maps.google.com/?q=33.292068,44.337597';
-$('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EVENT.title)+'&dates=20270101T120000Z/20270101T160000Z&location='+encodeURIComponent(EVENT.place)+'&details='+encodeURIComponent('يبدأ الاستقبال الساعة 3:00 عصراً في بيت الدكتور طارق عبدالواحد – اليرموك، بغداد\nhttps://maps.google.com/?q=33.292068,44.337597');
+$('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EVENT.title)+'&dates=20270101T113000Z/20270101T153000Z&location='+encodeURIComponent(EVENT.place)+'&details='+encodeURIComponent('يبدأ الاستقبال الساعة 2:30 ظهراً في بيت الدكتور طارق عبدالواحد – اليرموك، بغداد\nhttps://maps.google.com/?q=33.292068,44.337597');
 $('copyBtn').addEventListener('click',()=>{ const u=location.href.split('#')[0];
   if(navigator.share){ navigator.share({title:'دعوة عقد قران دانية',url:u}).catch(()=>{}); return; }
   navigator.clipboard.writeText(u).then(()=>{$('copyMsg').textContent='Link copied ✓';},()=>{$('copyMsg').textContent=u;}); });
